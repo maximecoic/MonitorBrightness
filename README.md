@@ -1,4 +1,4 @@
-# MonitorControl (Minimal F1/F2 Edition)
+# MonitorBrightness
 
 A stripped-down, event-driven fork of [MonitorControl](https://github.com/MonitorControl/MonitorControl) focused on a single job: pressing **F1** and **F2** on an Apple keyboard to control the hardware brightness of the monitor under your mouse cursor, with the native macOS brightness HUD and zero background polling.
 
@@ -24,7 +24,7 @@ To keep the codebase tiny, predictable, and free of background overhead, the fol
 - Volume, mute, and contrast controls (`SimplyCoreAudio` removed)
 - Custom keyboard shortcut recorder (`KeyboardShortcuts` and `Settings` removed)
 - Sparkle auto-updater and internet access policy (`Sparkle` removed)
-- Embedded `MonitorControlHelper` login-item target
+- Embedded `MonitorControlHelper` login-item target (replaced by native `SMAppService` on macOS 13+)
 
 Only a single external Swift Package dependency remains: **[MediaKeyTap](https://github.com/MonitorControl/MediaKeyTap)**.
 
@@ -41,43 +41,43 @@ Only a single external Swift Package dependency remains: **[MediaKeyTap](https:/
 
 1. Clone this repository and open the Xcode project:
    ```sh
-   git clone <YOUR_GITHUB_REPO_URL>
-   cd MonitorControl-main
-   open MonitorControl.xcodeproj
+   git clone https://github.com/maximecoic/MonitorBrightness.git
+   cd MonitorBrightness
+   open MonitorBrightness.xcodeproj
    ```
 2. Wait for Xcode to resolve the single Swift Package dependency (**MediaKeyTap**). If it does not start automatically, choose **File → Packages → Resolve Package Versions**.
-3. Select the **MonitorControl** scheme and your Mac as the destination, then choose **Product → Build** (`⌘B`) or **Product → Archive** to export a Release build.
+3. Select the **MonitorBrightness** scheme and your Mac as the destination, then choose **Product → Build** (`⌘B`) or **Product → Archive** to export a Release build.
    - If you do not have an Apple Developer signing team configured, set **Signing & Capabilities → Team** to **Sign to Run Locally** (or your personal team).
-4. Locate the built `MonitorControl.app` (via **Product → Show Build Folder in Finder**, under `Products/Release/` or `Products/Debug/`) and drag it into `/Applications`.
+4. Locate the built `MonitorBrightness.app` (via **Product → Show Build Folder in Finder**, under `Products/Release/` or `Products/Debug/`) and drag it into `/Applications`.
 
 ### Option B: Build and Install via Terminal (`xcodebuild`)
 
 ```sh
-git clone <YOUR_GITHUB_REPO_URL>
-cd MonitorControl-main
+git clone https://github.com/maximecoic/MonitorBrightness.git
+cd MonitorBrightness
 
 xcodebuild \
-  -project MonitorControl.xcodeproj \
-  -scheme MonitorControl \
+  -project MonitorBrightness.xcodeproj \
+  -scheme MonitorBrightness \
   -configuration Release \
   -derivedDataPath build \
   CODE_SIGN_IDENTITY="-" \
   CODE_SIGNING_REQUIRED=NO \
   build
 
-cp -R build/Build/Products/Release/MonitorControl.app /Applications/
+cp -R build/Build/Products/Release/MonitorBrightness.app /Applications/
 ```
 
 ### First-Launch Setup
 
-1. Open **MonitorControl** from `/Applications`.
-   - If macOS warns about an unidentified/locally built app, right-click `MonitorControl.app` → **Open**, or run:
+1. Open **MonitorBrightness** from `/Applications`.
+   - If macOS warns about an unidentified/locally built app, right-click `MonitorBrightness.app` → **Open**, or run:
      ```sh
-     xattr -cr /Applications/MonitorControl.app
+     xattr -cr /Applications/MonitorBrightness.app
      ```
 2. Grant **Accessibility** permission when prompted (required for `CGEventTap` to intercept `F1`/`F2` keys):
-   - Open **System Settings → Privacy & Security → Accessibility** and enable **MonitorControl**.
-3. When prompted to **Launch MonitorControl Automatically?**, click **Launch at Login** (on macOS 13+, this registers the app directly via `SMAppService` so it restarts automatically after any reboot or crash recovery; on older macOS, add it under **System Settings → Users & Groups → Login Items**).
+   - Open **System Settings → Privacy & Security → Accessibility** and enable **MonitorBrightness**.
+3. When prompted to **Launch MonitorBrightness Automatically?**, click **Launch at Login** (on macOS 13+, this registers the app directly via `SMAppService` so it restarts automatically after any reboot or crash recovery; on older macOS, add it under **System Settings → Users & Groups → Login Items**).
 4. Move your mouse onto an external monitor and press **F1** / **F2** to test. Click the monochrome menu bar icon and select **Quit** (`⌘Q`) to exit.
 
 ---

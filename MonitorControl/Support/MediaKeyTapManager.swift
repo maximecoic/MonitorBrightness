@@ -39,7 +39,7 @@ class MediaKeyTapManager: MediaKeyTapDelegate {
     if !self.readPrivileges(prompt: true), !firstAsk {
       let alert = NSAlert()
       alert.messageText = "Shortcuts not available"
-      alert.informativeText = "You need to enable MonitorControl in System Settings > Privacy & Security > Accessibility for F1/F2 brightness keys to work."
+      alert.informativeText = "You need to enable MonitorBrightness in System Settings > Privacy & Security > Accessibility for F1/F2 brightness keys to work."
       alert.runModal()
     }
   }

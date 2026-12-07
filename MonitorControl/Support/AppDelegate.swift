@@ -74,8 +74,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
       }
       NSApp.activate(ignoringOtherApps: true)
       let alert = NSAlert()
-      alert.messageText = "Launch MonitorControl Automatically?"
-      alert.informativeText = "Enable Launch at Login so MonitorControl starts automatically after a reboot, crash recovery, or login."
+      alert.messageText = "Launch MonitorBrightness Automatically?"
+      alert.informativeText = "Enable Launch at Login so MonitorBrightness starts automatically after a reboot, crash recovery, or login."
       alert.addButton(withTitle: "Launch at Login")
       alert.addButton(withTitle: "Not Now")
       if alert.runModal() == .alertFirstButtonReturn {
