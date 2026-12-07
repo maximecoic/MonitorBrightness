@@ -1,0 +1,15 @@
+{
+  "originHash" : "f1e1257b2b6f49d4a2249ee595030e60931b7b84f7eee8197554bac73d4e024c",
+  "pins" : [
+    {
+      "identity" : "mediakeytap",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/MonitorControl/MediaKeyTap",
+      "state" : {
+        "branch" : "master",
+        "revision" : "22293b608bb9e7072960a2002d77ebbbdb3ba859"
+      }
+    }
+  ],
+  "version" : 3
+}
