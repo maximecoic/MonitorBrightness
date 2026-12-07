@@ -34,7 +34,7 @@ Only a single external Swift Package dependency remains: **[MediaKeyTap](https:/
 
 ### Prerequisites
 
-- macOS 10.15 or newer (Apple Silicon or Intel)
+- macOS 12.0 or newer (Apple Silicon or Intel)
 - **Xcode** (available from the Mac App Store) to build the `.app` bundle from source
 
 ### Option A: Build and Install via Xcode (GUI)
@@ -51,6 +51,15 @@ Only a single external Swift Package dependency remains: **[MediaKeyTap](https:/
 4. Locate the built `MonitorBrightness.app` (via **Product → Show Build Folder in Finder**, under `Products/Release/` or `Products/Debug/`) and drag it into `/Applications`.
 
 ### Option B: Build and Install via Terminal (`xcodebuild`)
+
+If you just installed Xcode from the App Store, ensure `xcode-select` points to Xcode first:
+
+```sh
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -runFirstLaunch
+```
+
+Then clone and build:
 
 ```sh
 git clone https://github.com/maximecoic/MonitorBrightness.git
